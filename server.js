@@ -19,6 +19,10 @@ const ROUTES = {
   '/twitch-clip-downloader': 'twitch-clip-downloader.html',
   '/kick-clip-downloader': 'kick-clip-downloader.html',
   '/vod-trimmer': 'vod-trimmer.html',
+  '/twitch-vod-downloader': 'twitch-vod-downloader.html',
+  '/kick-vod-downloader': 'kick-vod-downloader.html',
+  '/twitch-clip-to-mp4': 'twitch-clip-to-mp4.html',
+  '/kick-clip-to-mp4': 'kick-clip-to-mp4.html',
   '/converter': 'converter.html',
   '/pricing': 'pricing.html',
   '/faq': 'faq.html',
@@ -33,6 +37,7 @@ const MIME = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 function sendJson(res, status, obj) {
