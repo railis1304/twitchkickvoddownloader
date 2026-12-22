@@ -56,6 +56,14 @@ h2 { letter-spacing: -.01em; }
   background: var(--card); border: 1px solid var(--border); border-radius: 16px;
   padding: 20px; margin: 22px 0; box-shadow: 0 2px 10px rgba(20,16,29,.04);
 }
+.platform-toggle { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+.toggle-btn {
+  border: 1px solid var(--border, #ddd); background: var(--surface, #f4f4f6); color: inherit;
+  padding: 8px 18px; border-radius: 999px; font-weight: 600; cursor: pointer; font-size: .95rem;
+}
+.toggle-btn.active { background: #17141f; color: #fff; border-color: #17141f; }
+.btn.ghost { background: #fff; color: #17141f; border: 1.5px solid #17141f; }
+.link-hint { color: var(--muted, #777); font-size: .82rem; margin: 8px 2px 0; }
 .paste-form { display: flex; gap: 10px; flex-wrap: wrap; }
 .paste-form input[type="url"], .paste-form input[type="text"] {
   flex: 1 1 320px; padding: 13px 14px; font-size: 1rem;

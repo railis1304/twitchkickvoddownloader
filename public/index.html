@@ -34,10 +34,17 @@
 
   <section class="card" id="clip-tool">
     <h2 style="margin-top:0">Clip downloader</h2>
+    <div class="platform-toggle" id="platform-toggle" role="group" aria-label="Platform">
+      <button type="button" class="toggle-btn active" data-platform="auto">Auto-detect</button>
+      <button type="button" class="toggle-btn" data-platform="twitch">Twitch</button>
+      <button type="button" class="toggle-btn" data-platform="kick">Kick</button>
+    </div>
     <form class="paste-form" id="clip-form">
       <input type="url" id="clip-url" placeholder="Paste a Twitch or Kick clip link…" required>
+      <button class="btn ghost" type="button" id="clip-paste">Paste</button>
       <button class="btn" type="submit">Get clip</button>
     </form>
+    <p class="link-hint">twitch.tv/channel/clip/… · clips.twitch.tv/… · kick.com/channel/clips/clip_…</p>
     <div class="spinner" id="clip-spinner">Working… resolving your clip.</div>
     <div class="error-box" id="clip-error"></div>
     <div class="warn-box" id="vod-warn">

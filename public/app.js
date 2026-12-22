@@ -71,6 +71,34 @@ function initClipTool() {
   const warn = $('#vod-warn');
   const warnLink = $('#vod-warn-link');
 
+  // Platform selector (Auto-detect / Twitch / Kick) + Paste button.
+  let forcedPlatform = 'auto';
+  const toggle = $('#platform-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.toggle-btn');
+      if (!btn) return;
+      forcedPlatform = btn.dataset.platform || 'auto';
+      toggle.querySelectorAll('.toggle-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      input.placeholder = forcedPlatform === 'twitch'
+        ? 'Paste a Twitch clip link…'
+        : forcedPlatform === 'kick'
+          ? 'Paste a Kick clip link…'
+          : 'Paste a Twitch or Kick clip link…';
+      input.focus();
+    });
+  }
+  const pasteBtn = $('#clip-paste');
+  if (pasteBtn) {
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) { input.value = text.trim(); input.focus(); return; }
+      } catch (e) { /* clipboard permission denied: fall through to focus */ }
+      input.focus();
+    });
+  }
+
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     hideError(err);
@@ -79,6 +107,12 @@ function initClipTool() {
     const url = input.value.trim();
     if (!url) return;
     const guess = sniff(url);
+    if (guess && forcedPlatform !== 'auto' && guess.platform !== forcedPlatform) {
+      showError(err, forcedPlatform === 'twitch'
+        ? 'That looks like a Kick link, but Twitch is selected above. Switch to Kick or Auto-detect.'
+        : 'That looks like a Twitch link, but Kick is selected above. Switch to Twitch or Auto-detect.');
+      return;
+    }
     if (guess && guess.kind === 'vod') {
       // VOD pasted into the clip box: teach, don't just fail.
       if (warn) {
