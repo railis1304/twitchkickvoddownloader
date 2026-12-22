@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kick VOD Downloader — Download Kick VODs &amp; Replays as MP4 Free | Twitch &amp; Kick VOD Downloader</title>
+<meta name="description" content="Free Kick VOD downloader. Paste a Kick replay link and save it as MP4 — the full VOD or only the part you need. One of the few downloaders that works with Kick. No sign-up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%239146FF'/><path d='M11 4h2v7.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V4zM5 18h14v2.4H5V18z' fill='white'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v8.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V3zM5 18h14v2.4H5V18z"/></svg></span>
+    <span class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</span>
+  </a>
+  <nav class="main-nav">
+    <a href="/twitch-clip-downloader">Twitch Downloader</a>
+    <a href="/kick-clip-downloader">Kick Downloader</a>
+    <a href="/vod-trimmer">VOD Trimmer</a>
+    <a href="/converter">9:16 Converter</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+</header>
+<main class="wrap">
+
+  <section class="hero">
+    <h1><span class="kk">Kick</span> VOD Downloader</h1>
+    <p>Download a Kick VOD (stream replay) as an MP4 — the whole replay, or only the part you need. Free, no sign-up, no install.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+  <section class="card" id="trimmer-tool">
+    <form class="paste-form" id="vod-form">
+      <input type="url" id="vod-url" placeholder="Paste a Twitch or Kick VOD link…" required>
+      <button class="btn" type="submit">Load VOD</button>
+    </form>
+    <div class="spinner" id="vod-spinner">Working… loading the VOD info and segment list.</div>
+    <div class="error-box" id="vod-error"></div>
+    <div class="warn-box" id="clip-hint">
+      <h3>That&rsquo;s a clip link</h3>
+      <p>Clips are already short — grab the MP4 with the clip downloader instead.</p>
+      <a class="btn" id="clip-hint-link" href="/twitch-clip-downloader">Open the clip downloader</a>
+    </div>
+    <div class="result" id="trim-panel">
+      <div class="result-head">
+        <img id="vod-thumb" alt="VOD thumbnail">
+        <div class="result-meta"><h3 id="vod-title"></h3><div class="sub" id="vod-meta"></div></div>
+      </div>
+      <div class="trim-grid">
+        <div>
+          <label for="q-select">Quality (with full-VOD size estimate)</label>
+          <select id="q-select"></select>
+        </div>
+        <div></div>
+        <div>
+          <label for="first-seg">First segment</label>
+          <input type="number" id="first-seg" min="1" value="1">
+        </div>
+        <div>
+          <label for="last-seg">Last segment</label>
+          <input type="number" id="last-seg" min="1" value="1">
+        </div>
+      </div>
+      <div class="sliders">
+        <input type="range" id="first-range" min="1" max="1" value="1" aria-label="First segment">
+        <input type="range" id="last-range" min="1" max="1" value="1" aria-label="Last segment">
+      </div>
+      <div class="time-row"><span id="start-time">Start 00:00:00</span><span id="end-time">End 00:00:00</span></div>
+      <p class="sel-summary" id="sel-summary"></p>
+      <div class="limit-box" id="limit-box">That selection is bigger than ~1.2 GB — too large for a single browser download. Pick a shorter range or a lower quality and it will go through.</div>
+      <a class="btn download" id="download-btn" href="#">Download video</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0">How to download a Kick VOD</h2>
+    <ol class="steps">
+      <li><strong>1.</strong> Open the replay on Kick and copy its link (<code>kick.com/channel/videos/…</code>).</li>
+      <li><strong>2.</strong> Paste the link above and press <em>Load VOD</em>.</li>
+      <li><strong>3.</strong> Pick the quality, drag the sliders to the part you want — or keep the full range — and download the MP4.</li>
+    </ol>
+    <h2>Why a dedicated Kick VOD downloader?</h2>
+    <p>Most downloaders only support Twitch. Kick replays work differently under the hood, so they are often ignored — this tool reads Kick VODs natively and lets you download the full replay or trim it by segments (~10 seconds each), fetching only what you select. A short moment arrives in seconds; the full VOD works too, up to ~1.2 GB per download.</p>
+    <h2>Got a Kick clip link instead?</h2>
+    <p>Clips are already short — save them directly with the <a href="/kick-clip-downloader">Kick clip downloader</a> or the <a href="/kick-clip-to-mp4">Kick clip to MP4</a> page. Posting to TikTok or Reels? Make it vertical with the free <a href="/converter">9:16 converter</a>.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</div>
+    <nav>
+      <a href="/twitch-clip-downloader">Twitch Clip Downloader</a>
+      <a href="/kick-clip-downloader">Kick Clip Downloader</a>
+      <a href="/vod-trimmer">VOD Trimmer</a>
+      <a href="/converter">9:16 Converter</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/twitch-vod-downloader">Twitch VOD Downloader</a>
+      <a href="/kick-vod-downloader">Kick VOD Downloader</a>
+      <a href="/twitch-clip-to-mp4">Twitch Clip to MP4</a>
+      <a href="/kick-clip-to-mp4">Kick Clip to MP4</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <p class="fine">Not affiliated with Twitch Interactive, Inc. or Kick Streaming Pty Ltd. Only download content you own or have permission to save.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
