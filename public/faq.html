@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — Twitch & Kick VOD Downloader</title>
+<meta name="description" content="Answers about downloading Twitch clips, trimming Twitch VODs, downloading Kick VODs and clips, the 9:16 converter, file sizes and limits.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%239146FF'/><path d='M11 4h2v7.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V4zM5 18h14v2.4H5V18z' fill='white'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v8.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V3zM5 18h14v2.4H5V18z"/></svg></span>
+    <span class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</span>
+  </a>
+  <nav class="main-nav">
+    <a href="/twitch-clip-downloader">Twitch Downloader</a>
+    <a href="/kick-clip-downloader">Kick Downloader</a>
+    <a href="/vod-trimmer">VOD Trimmer</a>
+    <a href="/converter">9:16 Converter</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+</header>
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Frequently asked questions</h1>
+  </section>
+  <section class="card">
+    <div class="faq-item"><h3>What is the difference between a VOD and a clip?</h3><p>A VOD is the full recording of a past broadcast — often several hours. A clip is a short excerpt (5–60 seconds on Twitch) that a viewer cut from a live stream or VOD, with its own link. VOD links look like <code>twitch.tv/videos/…</code>; clip links look like <code>twitch.tv/channel/clip/…</code> or <code>clips.twitch.tv/…</code>.</p></div>
+    <div class="faq-item"><h3>How do I download a Twitch clip?</h3><p>Copy the clip link, paste it into the <a href="/twitch-clip-downloader">Twitch clip downloader</a>, and pick a quality. You get a plain MP4 file.</p></div>
+    <div class="faq-item"><h3>Can I download just part of a Twitch VOD?</h3><p>Yes — that is exactly what the <a href="/vod-trimmer">VOD Trimmer</a> does. A VOD is made of ~10-second segments; choose the first and last segment around your moment and only those are downloaded and joined into an MP4.</p></div>
+    <div class="faq-item"><h3>Why is there a ~1.2 GB limit on trims?</h3><p>Very large single downloads fail often on home connections and mobile browsers, and they are expensive to serve. Under ~1.2 GB covers roughly 40 minutes at 720p or several minutes at 1080p60 — split longer moments into parts, or choose a lower quality.</p></div>
+    <div class="faq-item"><h3>How do I download a Kick VOD?</h3><p>Paste the VOD link (<code>kick.com/channel/videos/…</code>) into the <a href="/vod-trimmer">VOD Trimmer</a>. It works for Kick VODs the same way as Twitch: pick a quality, pick your segments, download the MP4.</p></div>
+    <div class="faq-item"><h3>How do I download a Kick clip?</h3><p>Use the <a href="/kick-clip-downloader">Kick clip downloader</a>: paste the clip link and we join the clip&rsquo;s pieces into one MP4 in its original quality.</p></div>
+    <div class="faq-item"><h3>How do I post a Twitch clip on TikTok?</h3><p>Download the clip, then run it through the <a href="/converter">9:16 converter</a> to make a vertical 1080×1920 video, and upload that file to TikTok, YouTube Shorts or Instagram Reels.</p></div>
+    <div class="faq-item"><h3>Do I need an account? Is it free?</h3><p>No account, and yes — clip downloads, VOD trimming and the converter are free with ads. An optional Pro plan ($4.99/mo) is coming soon; see <a href="/pricing">Pricing</a>.</p></div>
+    <div class="faq-item"><h3>A VOD did not load. Why?</h3><p>Subscriber-only VODs, deleted or expired broadcasts (Twitch deletes most VODs after 7–60 days) and streams that are still live cannot be downloaded. Kick also blocks some server IPs from time to time; if a Kick link fails, try again later.</p></div>
+    <div class="faq-item"><h3>Is this affiliated with Twitch or Kick?</h3><p>No. This is an independent tool. Only download content you own or have permission to save, and respect the creators&rsquo; rights.</p></div>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</div>
+    <nav>
+      <a href="/twitch-clip-downloader">Twitch Clip Downloader</a>
+      <a href="/kick-clip-downloader">Kick Clip Downloader</a>
+      <a href="/vod-trimmer">VOD Trimmer</a>
+      <a href="/converter">9:16 Converter</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <p class="fine">Not affiliated with Twitch Interactive, Inc. or Kick Streaming Pty Ltd. Only download content you own or have permission to save.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

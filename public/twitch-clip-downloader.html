@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twitch Clip Downloader — Save Twitch Clips as MP4 Free | Twitch & Kick VOD Downloader</title>
+<meta name="description" content="Free Twitch clip downloader. Paste any Twitch clip link and save it as an MP4 in up to 1080p — no sign-up, no install. Works with clips.twitch.tv and twitch.tv clip links.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%239146FF'/><path d='M11 4h2v7.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V4zM5 18h14v2.4H5V18z' fill='white'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v8.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V3zM5 18h14v2.4H5V18z"/></svg></span>
+    <span class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</span>
+  </a>
+  <nav class="main-nav">
+    <a href="/twitch-clip-downloader">Twitch Downloader</a>
+    <a href="/kick-clip-downloader">Kick Downloader</a>
+    <a href="/vod-trimmer">VOD Trimmer</a>
+    <a href="/converter">9:16 Converter</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+</header>
+<main class="wrap">
+
+  <section class="hero">
+    <h1><span class="tw">Twitch</span> Clip Downloader</h1>
+    <p>Save any public Twitch clip as an MP4 file, in every quality Twitch stored — up to 1080p. Free, no sign-up.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+  
+  <section class="card" id="clip-tool">
+    <form class="paste-form" id="clip-form">
+      <input type="url" id="clip-url" placeholder="Paste a Twitch clip link…" required>
+      <button class="btn" type="submit">Get clip</button>
+    </form>
+    <div class="spinner" id="clip-spinner">Working… resolving your clip.</div>
+    <div class="error-box" id="clip-error"></div>
+    <div class="warn-box" id="vod-warn">
+      <h3>⚠️ That&rsquo;s a VOD, not a clip</h3>
+      <p>A <strong>VOD</strong> is the full past broadcast (often hours long). A <strong>clip</strong> is a short excerpt (5–60 seconds). This box is for clip links — but our VOD Trimmer can download just the part of that VOD you want.</p>
+      <table>
+        <tr><th></th><th>Clip</th><th>VOD</th></tr>
+        <tr><td><strong>Length</strong></td><td>5–60 seconds</td><td>Whole stream, hours</td></tr>
+        <tr><td><strong>Link looks like</strong></td><td><code>twitch.tv/channel/clip/…</code> or <code>clips.twitch.tv/…</code></td><td><code>twitch.tv/videos/…</code></td></tr>
+        <tr><td><strong>Use</strong></td><td>The clip box above</td><td><a href="/vod-trimmer">The VOD Trimmer</a></td></tr>
+      </table>
+      <p><strong>Want a clip instead?</strong> Open the VOD on Twitch, click the clip (scissors) icon under the player, trim up to 60 seconds, publish — then paste the clip link here.</p>
+      <a class="btn" id="vod-warn-link" href="/vod-trimmer">Trim this VOD instead</a>
+    </div>
+    <div class="result" id="clip-result">
+      <div class="result-head">
+        <img id="clip-thumb" alt="Clip thumbnail">
+        <div class="result-meta" id="clip-meta"></div>
+      </div>
+      <div class="quality-list" id="clip-qualities"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0">How to download a Twitch clip</h2>
+    <ol class="steps">
+      <li><strong>1.</strong> Open the clip on Twitch and copy its link (<code>clips.twitch.tv/…</code> or <code>twitch.tv/channel/clip/…</code>).</li>
+      <li><strong>2.</strong> Paste the link in the box above and press <em>Get clip</em>.</li>
+      <li><strong>3.</strong> Pick a quality and download the MP4. Done — ready for your editor, TikTok or Shorts.</li>
+    </ol>
+    <h2>Twitch clip vs. Twitch VOD</h2>
+    <p>A clip is a short excerpt (up to 60 seconds) with its own link. A VOD is the whole past broadcast — if your link says <code>twitch.tv/videos/…</code>, it is a VOD. To save just one moment from a long stream, use the <a href="/vod-trimmer">VOD Trimmer</a>: it downloads only the segments around that moment instead of the full multi-GB broadcast.</p>
+    <h2>Posting the clip to TikTok or Shorts?</h2>
+    <p>Run it through our free <a href="/converter">9:16 converter</a> to turn the 16:9 clip into a vertical 1080×1920 video that fills the phone screen.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</div>
+    <nav>
+      <a href="/twitch-clip-downloader">Twitch Clip Downloader</a>
+      <a href="/kick-clip-downloader">Kick Clip Downloader</a>
+      <a href="/vod-trimmer">VOD Trimmer</a>
+      <a href="/converter">9:16 Converter</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <p class="fine">Not affiliated with Twitch Interactive, Inc. or Kick Streaming Pty Ltd. Only download content you own or have permission to save.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>

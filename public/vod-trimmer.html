@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twitch VOD Trimmer — Download Part of a Twitch VOD | Twitch & Kick VOD Downloader</title>
+<meta name="description" content="Free Twitch VOD trimmer and Kick VOD downloader. Paste a VOD link, pick the first and last segment, and download only that part as MP4 — no need to download the whole stream.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='5' fill='%239146FF'/><path d='M11 4h2v7.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V4zM5 18h14v2.4H5V18z' fill='white'/></svg>">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <span class="brand-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v8.2l3.1-3.1 1.5 1.4L12 15.2l-5.6-5.7L7.9 8.1 11 11.2V3zM5 18h14v2.4H5V18z"/></svg></span>
+    <span class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</span>
+  </a>
+  <nav class="main-nav">
+    <a href="/twitch-clip-downloader">Twitch Downloader</a>
+    <a href="/kick-clip-downloader">Kick Downloader</a>
+    <a href="/vod-trimmer">VOD Trimmer</a>
+    <a href="/converter">9:16 Converter</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/faq">FAQ</a>
+  </nav>
+</header>
+<main class="wrap">
+
+  <section class="hero">
+    <h1>VOD Trimmer</h1>
+    <p>Download part of a Twitch VOD — or a Kick VOD — without downloading the whole thing. Pick the segments, get the MP4.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+  
+  <section class="card" id="trimmer-tool">
+    <form class="paste-form" id="vod-form">
+      <input type="url" id="vod-url" placeholder="Paste a Twitch or Kick VOD link…" required>
+      <button class="btn" type="submit">Load VOD</button>
+    </form>
+    <div class="spinner" id="vod-spinner">Working… loading the VOD info and segment list.</div>
+    <div class="error-box" id="vod-error"></div>
+    <div class="warn-box" id="clip-hint">
+      <h3>That&rsquo;s a clip link</h3>
+      <p>Clips are already short — grab the MP4 with the clip downloader instead.</p>
+      <a class="btn" id="clip-hint-link" href="/twitch-clip-downloader">Open the clip downloader</a>
+    </div>
+    <div class="result" id="trim-panel">
+      <div class="result-head">
+        <img id="vod-thumb" alt="VOD thumbnail">
+        <div class="result-meta"><h3 id="vod-title"></h3><div class="sub" id="vod-meta"></div></div>
+      </div>
+      <div class="trim-grid">
+        <div>
+          <label for="q-select">Quality (with full-VOD size estimate)</label>
+          <select id="q-select"></select>
+        </div>
+        <div></div>
+        <div>
+          <label for="first-seg">First segment</label>
+          <input type="number" id="first-seg" min="1" value="1">
+        </div>
+        <div>
+          <label for="last-seg">Last segment</label>
+          <input type="number" id="last-seg" min="1" value="1">
+        </div>
+      </div>
+      <div class="sliders">
+        <input type="range" id="first-range" min="1" max="1" value="1" aria-label="First segment">
+        <input type="range" id="last-range" min="1" max="1" value="1" aria-label="Last segment">
+      </div>
+      <div class="time-row"><span id="start-time">Start 00:00:00</span><span id="end-time">End 00:00:00</span></div>
+      <p class="sel-summary" id="sel-summary"></p>
+      <div class="limit-box" id="limit-box">That selection is bigger than ~1.2 GB — too large for a single browser download. Pick a shorter range or a lower quality and it will go through.</div>
+      <a class="btn download" id="download-btn" href="#">Download video</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2 style="margin-top:0">Why trim a VOD by segments?</h2>
+    <p>A past broadcast is stored as hundreds of small segments of about 10 seconds each. A 2-hour stream at 1080p can be a 4+ GB file — but the funny moment you want is only 30 seconds of it. The trimmer fetches <strong>only the segments you choose</strong> and joins them into one MP4, so a short moment arrives in seconds instead of after a multi-gigabyte download.</p>
+    <h2>How segment numbers map to time</h2>
+    <p>Segment 1 starts at 00:00:00. Each segment is ~10 seconds, so segment 220 starts around 00:36:30. The tool shows the exact start and end time of your selection as you drag the sliders, plus an estimated file size for every quality. Selections larger than ~1.2 GB are refused with an explanation — split them into smaller parts or pick a lower quality.</p>
+    <h2>Just need a clip?</h2>
+    <p>If someone already cut the moment into a clip (60 seconds or less), the <a href="/twitch-clip-downloader">Twitch clip downloader</a> and <a href="/kick-clip-downloader">Kick clip downloader</a> save it directly as an MP4.</p>
+  </section>
+  <div class="ad-slot">Advertisement</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-name"><span class="tw">Twitch</span> &amp; <span class="kk">Kick</span> VOD Downloader</div>
+    <nav>
+      <a href="/twitch-clip-downloader">Twitch Clip Downloader</a>
+      <a href="/kick-clip-downloader">Kick Clip Downloader</a>
+      <a href="/vod-trimmer">VOD Trimmer</a>
+      <a href="/converter">9:16 Converter</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/faq">FAQ</a>
+    </nav>
+    <p class="fine">Not affiliated with Twitch Interactive, Inc. or Kick Streaming Pty Ltd. Only download content you own or have permission to save.</p>
+  </div>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
