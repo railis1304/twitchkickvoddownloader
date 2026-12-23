@@ -12,7 +12,7 @@ const { streamSegments } = require('./lib/download');
 
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const MAX_SELECTION_BYTES = 1_200_000_000; // ~1.2 GB safety limit for one trim
+const MAX_SELECTION_BYTES = 2_000_000_000; // ~2 GB safety limit for one trim
 
 const ROUTES = {
   '/': 'index.html',
@@ -129,7 +129,7 @@ async function handleVodDownload(req, res, params) {
   if (result.estBytes && result.estBytes > MAX_SELECTION_BYTES) {
     throw httpError(
       413,
-      `That selection is about ${formatGB(result.estBytes)} — too large for one download (limit ~1.2 GB). ` +
+      `That selection is about ${formatGB(result.estBytes)} — too large for one download (limit ~2 GB). ` +
       'Pick a shorter range or a lower quality, so your browser and connection can actually finish it.'
     );
   }
