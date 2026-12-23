@@ -165,8 +165,28 @@ function renderClipResult(result, data) {
   result.style.display = 'block';
 }
 
-/* ---------------- VOD trimmer module ---------------- */
-const LIMIT_BYTES = 1_200_000_000;
+/* ---------------- VOD trimmer module (Clipr-style, time-based) ---------------- */
+const LIMIT_BYTES = 2_000_000_000;
+
+/* Clipr-style clock: 53:42 or 1:12:45 (no leading-zero hours). */
+function fmtClock(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60;
+  if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+  return `${m}:${String(ss).padStart(2, '0')}`;
+}
+function parseClock(str) {
+  if (str == null) return null;
+  const t = String(str).trim();
+  if (!t) return null;
+  if (/^\d+$/.test(t)) return parseInt(t, 10); // plain seconds
+  const parts = t.split(':');
+  if (parts.length < 2 || parts.length > 3) return null;
+  if (!parts.every((x) => /^\d{1,3}$/.test(x))) return null;
+  const nums = parts.map((x) => parseInt(x, 10));
+  if (nums.some((n, i) => i > 0 && n > 59)) return null;
+  return nums.reduce((acc, n) => acc * 60 + n, 0);
+}
 
 function initTrimmer() {
   const form = $('#vod-form');
@@ -179,41 +199,66 @@ function initTrimmer() {
   const clipHintLink = $('#clip-hint-link');
 
   let info = null;
-  let cum = []; // cumulative durations
+  let cum = []; // cumulative segment durations (seconds)
+  let startSec = 0;
+  let endSec = 0;
+  let qualityId = '';
 
   const els = {
     thumb: $('#vod-thumb'), title: $('#vod-title'), meta: $('#vod-meta'),
-    quality: $('#q-select'), first: $('#first-seg'), last: $('#last-seg'),
+    pills: $('#q-pills'), partLabel: $('#part-label'), fill: $('#slider-fill'),
     firstRange: $('#first-range'), lastRange: $('#last-range'),
     startTime: $('#start-time'), endTime: $('#end-time'),
+    startInput: $('#start-input'), endInput: $('#end-input'),
     summary: $('#sel-summary'), limit: $('#limit-box'), download: $('#download-btn'),
   };
 
   function currentQuality() {
     if (!info) return null;
-    return info.qualities.find((q) => q.id === els.quality.value) || info.qualities[0];
+    return info.qualities.find((q) => q.id === qualityId) || info.qualities[0];
+  }
+  /* Segment (1-based) containing time t. */
+  function segAtTime(t) {
+    let lo = 0, hi = info.segmentCount;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (cum[mid + 1] <= t) lo = mid + 1; else hi = mid;
+    }
+    return Math.min(Math.max(lo + 1, 1), info.segmentCount);
   }
 
   function update() {
     if (!info) return;
-    const n = info.segmentCount;
-    let first = parseInt(els.first.value || '1', 10);
-    let last = parseInt(els.last.value || String(n), 10);
-    first = Math.min(Math.max(1, first || 1), n);
-    last = Math.min(Math.max(1, last || n), n);
-    if (first > last) { if (document.activeElement === els.first) last = first; else first = last; }
-    els.first.value = first; els.last.value = last;
-    els.firstRange.value = first; els.lastRange.value = last;
-    const start = cum[first - 1] || 0;
-    const end = cum[last] || info.totalDuration;
-    els.startTime.textContent = 'Start ' + fmtTime(start);
-    els.endTime.textContent = 'End ' + fmtTime(end);
+    const total = info.totalDuration;
+    startSec = Math.min(Math.max(0, startSec), total);
+    endSec = Math.min(Math.max(0, endSec), total);
+    if (endSec <= startSec) {
+      if (document.activeElement === els.lastRange || document.activeElement === els.endInput) startSec = Math.max(0, endSec - 1);
+      else endSec = Math.min(total, startSec + 1);
+    }
+    els.firstRange.max = String(Math.floor(total));
+    els.lastRange.max = String(Math.floor(total));
+    els.firstRange.value = String(Math.floor(startSec));
+    els.lastRange.value = String(Math.floor(endSec));
+    if (els.fill && total > 0) {
+      els.fill.style.left = (startSec / total * 100) + '%';
+      els.fill.style.width = ((endSec - startSec) / total * 100) + '%';
+    }
+    els.startTime.textContent = fmtClock(startSec);
+    els.endTime.textContent = fmtClock(total);
+    if (document.activeElement !== els.startInput) els.startInput.value = fmtClock(startSec);
+    if (document.activeElement !== els.endInput) els.endInput.value = fmtClock(endSec);
+    const first = segAtTime(startSec);
+    const last = segAtTime(Math.max(startSec, endSec - 0.001));
+    const realStart = cum[first - 1] || 0;
+    const realEnd = cum[last] || total;
+    els.partLabel.textContent = `${fmtClock(realStart)} – ${fmtClock(realEnd)} (${fmtClock(realEnd - realStart)})`;
     const q = currentQuality();
-    const selDur = end - start;
-    const est = q && q.estTotalBytes ? q.estTotalBytes * (selDur / info.totalDuration) : null;
+    const selDur = realEnd - realStart;
+    const est = q && q.estTotalBytes ? q.estTotalBytes * (selDur / total) : null;
     els.summary.textContent =
-      `Segments ${first}–${last} of ${n} · ${fmtTime(selDur)} selected` +
-      (est ? ` · estimated size ${fmtBytes(est)}` : '');
+      `${fmtClock(selDur)} selected` + (est ? ` · estimated size ${fmtBytes(est)}` : '') +
+      ' · original quality, no watermark';
     const params = new URLSearchParams({
       platform: info.platform,
       id: info.id,
@@ -223,6 +268,7 @@ function initTrimmer() {
     });
     if (info.platform === 'kick') params.set('channel', info.channel || '');
     els.download.href = '/api/vod-download?' + params.toString();
+    els.download.textContent = `Download ${q ? q.label : ''} MP4`;
     if (est && est > LIMIT_BYTES) {
       els.limit.style.display = 'block';
       els.download.classList.add('disabled');
@@ -230,6 +276,19 @@ function initTrimmer() {
       els.limit.style.display = 'none';
       els.download.classList.remove('disabled');
     }
+  }
+
+  function renderPills() {
+    els.pills.innerHTML = '';
+    info.qualities.forEach((q) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-pill' + (q.id === qualityId ? ' active' : '');
+      b.textContent = q.label;
+      b.title = `Full VOD at this quality: ${fmtBytes(q.estTotalBytes)}`;
+      b.addEventListener('click', () => { qualityId = q.id; renderPills(); update(); });
+      els.pills.appendChild(b);
+    });
   }
 
   function render(data) {
@@ -240,22 +299,14 @@ function initTrimmer() {
     els.title.textContent = data.title || 'VOD';
     els.meta.textContent = [
       data.channel ? data.channel : '',
+      data.platform === 'twitch' ? 'Twitch' : 'Kick',
       fmtDate(data.createdAt),
-      `${data.segmentCount} segments · ${fmtTime(data.totalDuration)} total`,
+      `${fmtClock(data.totalDuration)} stream`,
     ].filter(Boolean).join(' · ');
-    els.quality.innerHTML = '';
-    data.qualities.forEach((q) => {
-      const o = document.createElement('option');
-      o.value = q.id;
-      o.textContent = `${q.label}${q.resolution ? ' · ' + q.resolution : ''} — ${fmtBytes(q.estTotalBytes)} full VOD`;
-      els.quality.appendChild(o);
-    });
-    const n = data.segmentCount;
-    const lastLabel = document.querySelector('label[for="last-seg"]');
-    if (lastLabel) lastLabel.textContent = `Last segment (max ${n})`;
-    [els.firstRange, els.lastRange].forEach((r) => { r.min = '1'; r.max = String(n); });
-    els.first.value = '1';
-    els.last.value = String(Math.min(n, 30));
+    qualityId = data.qualities[0] ? data.qualities[0].id : '';
+    renderPills();
+    startSec = 0;
+    endSec = Math.min(data.totalDuration, 1800); // default: first 30 minutes
     panel.style.display = 'block';
     update();
   }
@@ -288,12 +339,21 @@ function initTrimmer() {
   }
 
   form.addEventListener('submit', (ev) => { ev.preventDefault(); const u = input.value.trim(); if (u) load(u); });
-  ['input', 'change'].forEach((evt) => {
-    els.first.addEventListener(evt, update);
-    els.last.addEventListener(evt, update);
-    els.firstRange.addEventListener(evt, () => { els.first.value = els.firstRange.value; update(); });
-    els.lastRange.addEventListener(evt, () => { els.last.value = els.lastRange.value; update(); });
-    els.quality.addEventListener(evt, update);
+  els.firstRange.addEventListener('input', () => { startSec = parseInt(els.firstRange.value, 10) || 0; update(); });
+  els.lastRange.addEventListener('input', () => { endSec = parseInt(els.lastRange.value, 10) || 0; update(); });
+  els.startInput.addEventListener('change', () => { const v = parseClock(els.startInput.value); if (v != null) startSec = v; update(); });
+  els.endInput.addEventListener('change', () => { const v = parseClock(els.endInput.value); if (v != null) endSec = v; update(); });
+  panel.querySelectorAll('[data-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!info) return;
+      const total = info.totalDuration;
+      const kind = btn.dataset.preset;
+      if (kind === 'first-hour') { startSec = 0; endSec = Math.min(total, 3600); }
+      if (kind === 'last-hour') { startSec = Math.max(0, total - 3600); endSec = total; }
+      if (kind === 'last-30') { startSec = Math.max(0, total - 1800); endSec = total; }
+      if (kind === 'full') { startSec = 0; endSec = total; }
+      update();
+    });
   });
 
   const fromQuery = new URLSearchParams(location.search).get('url');

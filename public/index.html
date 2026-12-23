@@ -95,29 +95,36 @@
         <img id="vod-thumb" alt="VOD thumbnail">
         <div class="result-meta"><h3 id="vod-title"></h3><div class="sub" id="vod-meta"></div></div>
       </div>
-      <div class="trim-grid">
-        <div>
-          <label for="q-select">Quality (with full-VOD size estimate)</label>
-          <select id="q-select"></select>
-        </div>
-        <div></div>
-        <div>
-          <label for="first-seg">First segment</label>
-          <input type="number" id="first-seg" min="1" value="1">
-        </div>
-        <div>
-          <label for="last-seg">Last segment</label>
-          <input type="number" id="last-seg" min="1" value="1">
-        </div>
+      <div class="q-row">
+        <span class="q-label">Quality</span>
+        <div class="q-pills" id="q-pills"></div>
       </div>
+      <div class="part-row"><span>Part to download</span><strong id="part-label">0:00 – 0:00 (0:00)</strong></div>
       <div class="sliders">
-        <input type="range" id="first-range" min="1" max="1" value="1" aria-label="First segment">
-        <input type="range" id="last-range" min="1" max="1" value="1" aria-label="Last segment">
+        <div class="slider-fill" id="slider-fill"></div>
+        <input type="range" id="first-range" min="0" max="0" value="0" step="1" aria-label="Start time">
+        <input type="range" id="last-range" min="0" max="0" value="0" step="1" aria-label="End time">
       </div>
-      <div class="time-row"><span id="start-time">Start 00:00:00</span><span id="end-time">End 00:00:00</span></div>
+      <div class="time-row"><span id="start-time">0:00</span><span id="end-time">0:00</span></div>
+      <div class="preset-row">
+        <button type="button" class="btn small ghost" data-preset="first-hour">First hour</button>
+        <button type="button" class="btn small ghost" data-preset="last-hour">Last hour</button>
+        <button type="button" class="btn small ghost" data-preset="last-30">Last 30 min</button>
+        <button type="button" class="btn small ghost" data-preset="full">Whole stream</button>
+      </div>
+      <div class="trim-grid time-inputs">
+        <div>
+          <label for="start-input">Start</label>
+          <input type="text" id="start-input" value="0:00" inputmode="numeric" placeholder="0:00 or 1:12:45">
+        </div>
+        <div>
+          <label for="end-input">End</label>
+          <input type="text" id="end-input" value="0:00" inputmode="numeric" placeholder="0:00 or 1:12:45">
+        </div>
+      </div>
       <p class="sel-summary" id="sel-summary"></p>
-      <div class="limit-box" id="limit-box">That selection is bigger than ~1.2 GB — too large for a single browser download. Pick a shorter range or a lower quality and it will go through.</div>
-      <a class="btn download" id="download-btn" href="#">Download video</a>
+      <div class="limit-box" id="limit-box">That selection is bigger than ~2 GB — too large for a single download. Pick a shorter range or a lower quality and it will go through.</div>
+      <a class="btn download big" id="download-btn" href="#">Download MP4</a>
     </div>
   </section>
 
